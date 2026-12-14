@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build -- --mode github-pages
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://khanyisi-construction-api.onrender.com/api' }}
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
